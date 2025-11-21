@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+      - DATABASE_URL=sqlite:///health_dashboard.db
+      - SECRET_KEY=dev-secret-key-change-in-production
+    volumes:
+      - .:/app
+    command: flask run --host=0.0.0.0
+    
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=health_dashboard
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
